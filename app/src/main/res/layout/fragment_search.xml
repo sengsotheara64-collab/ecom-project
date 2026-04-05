@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.search.SearchFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/lightGray">
+
+        <!-- Toolbar -->
+        <TextView
+            android:id="@+id/favToolBar"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@color/primaryColor"
+            android:gravity="center"
+            android:text="@string/search"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/alata"
+            android:textAlignment="center" />
+
+        <!-- Search Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cvSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/favToolBar"
+            android:layout_marginTop="8dp"
+            android:layout_marginHorizontal="8dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="8dp"
+            app:strokeColor="@color/black"
+            app:strokeWidth="1dp">
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/searchView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/lightGray"
+                android:hint="@string/search"
+                android:clickable="true"
+                android:focusable="true"
+                app:hideNavigationIcon="false" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- RecyclerView for search results -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/searchRv"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/cvSearch"
+            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="8dp"
+            android:clipToPadding="false"
+            android:paddingBottom="100dp"
+            android:visibility="visible"
+            tools:listitem="@layout/item_search_result" />
+
+        <!-- Empty search state -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cvSearchNotFound"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/cvSearch"
+            android:visibility="gone"
+            android:backgroundTint="@color/lightGray">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginTop="50dp">
+
+                <ImageView
+                    android:id="@+id/imageNotFoundError"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="center"
+                    android:alpha="0.8"
+                    android:src="@drawable/ic_error"
+                    android:contentDescription="@string/imageerrornotfound"
+                    app:tint="@color/lightRed" />
+
+                <TextView
+                    android:id="@+id/tvNotFoundError"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:alpha="0.5"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/not_found_text_message"
+                    android:textColor="@color/gray"
+                    android:textSize="20sp"
+                    android:textAlignment="center"
+                    android:fontFamily="@font/alata" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGoHomeFromSearch"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:backgroundTint="@color/white"
+                    android:text="@string/go_shop"
+                    android:textColor="@color/secondaryColor"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/alata"
+                    app:icon="@drawable/ic_shopping_basket"
+                    app:iconTint="@color/secondaryColor"
+                    app:strokeColor="@color/secondaryLightColor"
+                    app:strokeWidth="0.4dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </RelativeLayout>
+</layout>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/backgroundWhite">
+
+        <!-- Lottie Success Animation -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/paymentCompletedAnim"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:layout_marginTop="80dp"
+            app:lottie_rawRes="@raw/confirm"
+            app:lottie_loop="false"
+            app:lottie_autoPlay="true"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Success Title -->
+        <TextView
+            android:id="@+id/txtPaymentTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Payment Successful"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/primaryColor"
+            app:layout_constraintTop_toBottomOf="@id/paymentCompletedAnim"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:id="@+id/txtPaymentSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Your order has been placed successfully"
+            android:textSize="14sp"
+            android:textColor="@color/textSecondary"
+            app:layout_constraintTop_toBottomOf="@id/txtPaymentTitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- OK Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPaymentCompleted"
+            android:layout_width="200dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="40dp"
+            android:text="@string/ok"
+            android:textAllCaps="false"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="26dp"
+            app:backgroundTint="@color/primaryColor"
+            android:textColor="@color/backgroundWhite"
+            app:layout_constraintTop_toBottomOf="@id/txtPaymentSubtitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
